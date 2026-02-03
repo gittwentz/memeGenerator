@@ -1,0 +1,223 @@
+/* 
+  ============================
+  BASIC RESET / GLOBAL STYLES
+  ============================ 
+  This helps the page look consistent across browsers.
+*/
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: #0b1020;
+  color: #e9ecf1;
+}
+
+/* Page wrapper to center content and keep it readable */
+.page {
+  width: min(980px, 92vw);
+  margin: 32px auto;
+  display: grid;
+  gap: 18px;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  padding: 10px 0;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  letter-spacing: 0.5px;
+}
+
+.subtitle {
+  margin: 10px 0 0;
+  color: #b8c0d6;
+  font-size: 0.98rem;
+}
+
+/* Card style (reusable panel look) */
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 16px;
+  padding: 18px;
+  backdrop-filter: blur(6px);
+}
+
+/* Form layout */
+form {
+  display: grid;
+  gap: 14px;
+}
+
+.form-row {
+  display: grid;
+  gap: 6px;
+}
+
+label {
+  font-weight: 600;
+  color: #dbe2f2;
+}
+
+/* Inputs */
+input {
+  width: 100%;
+  padding: 12px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(0, 0, 0, 0.25);
+  color: #e9ecf1;
+  outline: none;
+}
+
+input::placeholder {
+  color: rgba(233, 236, 241, 0.45);
+}
+
+input:focus {
+  border-color: rgba(144, 202, 249, 0.85);
+  box-shadow: 0 0 0 3px rgba(144, 202, 249, 0.15);
+}
+
+/* Error messages under each input */
+.error {
+  min-height: 16px;            /* Reserve space so layout doesn't jump */
+  color: #ff7a7a;
+  font-size: 0.85rem;
+}
+
+/* Button */
+.btn {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: none;
+  background: #4c7dff;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn:hover {
+  filter: brightness(1.06);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* Form hint text */
+.hint {
+  margin: 0;
+  color: #b8c0d6;
+  font-size: 0.92rem;
+}
+
+/* Gallery */
+.gallery-header {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.gallery h2 {
+  margin: 0;
+}
+
+/* Meme list grid */
+.meme-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+/*
+  ============================
+  MEME CARD STYLES
+  ============================
+*/
+
+.meme {
+  position: relative; /* So we can position text on top of the image */
+  border-radius: 14px;
+  overflow: hidden;   /* Ensures image/text stays inside rounded corners */
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* Image fills the meme box */
+.meme img {
+  display: block;
+  width: 100%;
+  height: 280px;
+  object-fit: cover; /* Crop nicely without stretching */
+}
+
+/* Common meme text style */
+.meme-text {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 92%;
+  text-align: center;
+
+  /* Meme-like font style */
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+
+  /* White text with black outline */
+  color: #ffffff;
+  text-shadow:
+    2px 2px 0 #000,
+    -2px 2px 0 #000,
+    2px -2px 0 #000,
+    -2px -2px 0 #000,
+    0px 2px 0 #000,
+    2px 0px 0 #000,
+    0px -2px 0 #000,
+    -2px 0px 0 #000;
+
+  font-size: clamp(1.05rem, 2.2vw, 1.4rem);
+  line-height: 1.1;
+  padding: 8px 0;
+}
+
+/* Top text goes near the top */
+.meme-text.top {
+  top: 8px;
+}
+
+/* Bottom text goes near the bottom */
+.meme-text.bottom {
+  bottom: 8px;
+}
+
+/* Delete button overlay */
+.delete-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+  padding: 8px 10px;
+  border-radius: 12px;
+  cursor: pointer;
+
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.delete-btn:hover {
+  background: rgba(255, 70, 70, 0.75);
+  border-color: rgba(255, 255, 255, 0.25);
+}

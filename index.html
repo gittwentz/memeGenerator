@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Basic page settings -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Title shown in the browser tab -->
+  <title>Meme Generator</title>
+
+  <!-- Link to our CSS file (this controls the look/spacing/colors) -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!--
+    MAIN WRAPPER
+    This helps keep everything centered and nicely spaced.
+  -->
+  <main class="page">
+    <!-- Header / Title area -->
+    <header class="header">
+      <h1 class="title">Meme Generator</h1>
+      <p class="subtitle">Paste an image URL, add top & bottom text, and generate memes.</p>
+    </header>
+
+    <!--
+      FORM SECTION
+      The user will type:
+        - Top text
+        - Bottom text
+        - Image URL
+      Then click "Create Meme"
+    -->
+    <section class="card">
+      <form id="meme-form" novalidate>
+        <!--
+          We use novalidate so we can control validation ourselves in JavaScript.
+          (We still set "required" to help with accessibility and basic browser hints.)
+        -->
+
+        <div class="form-row">
+          <label for="top-text">Top Text</label>
+          <input
+            id="top-text"
+            name="topText"
+            type="text"
+            placeholder="e.g., WHEN YOU FINALLY FIX THE BUG..."
+            required
+            maxlength="80"
+            autocomplete="off"
+          />
+          <!-- A spot to display validation messages for this field -->
+          <small class="error" id="top-text-error" aria-live="polite"></small>
+        </div>
+
+        <div class="form-row">
+          <label for="bottom-text">Bottom Text</label>
+          <input
+            id="bottom-text"
+            name="bottomText"
+            type="text"
+            placeholder="...BUT CREATE TWO MORE"
+            required
+            maxlength="80"
+            autocomplete="off"
+          />
+          <small class="error" id="bottom-text-error" aria-live="polite"></small>
+        </div>
+
+        <div class="form-row">
+          <label for="image-url">Image URL</label>
+          <input
+            id="image-url"
+            name="imageUrl"
+            type="url"
+            placeholder="https://example.com/image.jpg"
+            required
+            autocomplete="off"
+          />
+          <small class="error" id="image-url-error" aria-live="polite"></small>
+        </div>
+
+        <!-- Submit button -->
+        <button class="btn" type="submit">Create Meme</button>
+
+        <!-- A general (form-level) message area -->
+        <p class="hint" id="form-hint" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!--
+      MEME GALLERY SECTION
+      This is where generated memes will appear.
+      We will append new meme elements into this container using JavaScript.
+    -->
+    <section class="gallery card">
+      <div class="gallery-header">
+        <h2>Your Memes</h2>
+        <p class="subtitle">Click “Delete” on a meme to remove it.</p>
+      </div>
+
+      <!-- The container where memes get added -->
+      <div id="meme-list" class="meme-list">
+        <!-- JavaScript will insert memes here -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Link to our JavaScript file -->
+  <script src="app.js"></script>
+</body>
+</html>
